@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.hex binary
+*.upd binary
+# Preserve vendor files (including legacy encodings) as shipped.
+firmware/CH32L103C8T/Core/** -text
+firmware/CH32L103C8T/Debug/** -text
+firmware/CH32L103C8T/Peripheral/** -text
+firmware/CH32L103C8T/Tusb/** -text

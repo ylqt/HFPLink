@@ -1,0 +1,38 @@
+#pragma once
+#include "project_config.h"
+#define CFG_TUSB_MCU OPT_MCU_CH32V20X
+#define CFG_TUSB_OS OPT_OS_NONE
+#define CFG_TUSB_DEBUG 0
+#define CFG_TUSB_RHPORT0_MODE (OPT_MODE_DEVICE | OPT_MODE_FULL_SPEED)
+#ifdef MCU_L103
+/* L103 uses the same split-register USBFS IP as V20x; the project-local
+ * adapter maps it to the actual L103 SDK type/base and IRQ. */
+#define CFG_TUD_WCH_USBIP_USBFS 1
+#define CFG_TUD_WCH_USBFS_EP3_BUFSIZE 64
+#else
+#define CFG_TUD_WCH_USBIP_FSDEV 1
+#endif
+#define CFG_TUD_ENDPOINT0_SIZE 64
+#define CFG_TUD_TASK_QUEUE_SZ 8
+#define CFG_TUD_ENDPPOINT_MAX (5+ENABLE_BOOTLOADER)
+#define CFG_TUD_VENDOR_EPSIZE 32
+#define CFG_TUD_VENDOR_RX_BUFSIZE 0
+#define CFG_TUD_VENDOR_TX_BUFSIZE 0
+#define CFG_TUD_VENDOR_RX_MANUAL_XFER 1
+#ifdef BOOTLOADER
+#define CFG_TUD_INTERFACE_MAX 1
+#define CFG_TUD_CDC 0
+#define CFG_TUD_MSC 0
+#define CFG_TUD_VENDOR 1
+#else
+#define CFG_TUD_INTERFACE_MAX (4+ENABLE_BOOTLOADER)
+#define CFG_TUD_CDC 1
+#define CFG_TUD_MSC 1
+#define CFG_TUD_VENDOR (1+ENABLE_BOOTLOADER)
+#endif
+#define CFG_TUD_CDC_RX_BUFSIZE 128
+#define CFG_TUD_CDC_TX_BUFSIZE 128
+#define CFG_TUD_CDC_RX_EPSIZE 32
+#define CFG_TUD_CDC_TX_EPSIZE 32
+#define CFG_TUD_MSC_EP_BUFSIZE 512
+#define CFG_TUSB_MEM_ALIGN __attribute__((aligned(4)))

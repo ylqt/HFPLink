@@ -1,0 +1,27 @@
+# MounRiver build products and local settings (Debug/ contains sources)
+obj/
+.settings/
+.metadata/
+.vscode/
+tools/toolchain/
+*.o
+*.d
+*.elf
+*.map
+*.lst
+*.bin
+*.hex
+*.upd
+!release/HFPLink_K8U6_factory.hex
+!release/HFPLink_K8U6.upd
+
+# Host environment, dumps and local credentials
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.log
+*.bak
+*.zip
+.DS_Store
+Thumbs.db
