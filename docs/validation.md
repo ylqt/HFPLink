@@ -2,7 +2,9 @@
 
 ## 版本与构建基线
 
-Boot 7,700 B，分区上限 8,192 B。以下两种配置均使用 MRS3 的 WCH GCC 12.2.0，App 栈预留 2,048 B。仅第二行作为 K8U6 [发布固件](../release/) 分发。
+[发布固件](../release/) 使用 7,700 B 的 Boot 和下表第二行的 App。两种配置均使用 MRS3 的 WCH GCC 12.2.0，App 栈预留 2,048 B。
+
+单目标源码移除了其他封装的 GPIO 初始化分支，Boot 缩至 7,080 B（分区上限 8,192 B）。离线比对诊断版整片镜像：差异仅在 Boot 分区，`0x2000–0xFFFF` 和 UPD 均与发布版逐字节一致。**下文实板记录仅适用于原发布包，新 Boot 尚未实板验证。**
 
 | App 配置 | App 字节数 | `.data` | `.bss` |
 | --- | ---: | ---: | ---: |
@@ -26,10 +28,10 @@ Boot 7,700 B，分区上限 8,192 B。以下两种配置均使用 MRS3 的 WCH G
 
 ## 宿主模拟与源码范围
 
-- [投递模型](../firmware/CH32L103C8T/tools/tests/lazy_mount.c.inc)：真实 MSC 回调配合模拟 NOR，覆盖 50 轮同名换簇、目录保留、连续可写、流式重排、满容量、差分写、错误注入、重试与失败保护。
-- [复位模型](../firmware/CH32L103C8T/tests/test_target_reset.c)：模拟按键、时钟和 GPIO，验证按键、软件脉冲与 NOR 占用的仲裁。
-- [升级回归](../firmware/CH32L103C8T/tests/run_upgrade_tests.sh)：Boot、App 厂商接口、USB 主机脚本、复位命令和 JTAG 协议测试。另有 SPI 诊断模型和 Python 工具测试。运行方法见[构建与回归](build.md)。
+- [投递模型](../firmware/CH32L103K8U6/tools/tests/lazy_mount.c.inc)：真实 MSC 回调配合模拟 NOR，覆盖 50 轮同名换簇、目录保留、连续可写、流式重排、满容量、差分写、错误注入、重试与失败保护。
+- [复位模型](../firmware/CH32L103K8U6/tests/test_target_reset.c)：模拟按键、时钟和 GPIO，验证按键、软件脉冲与 NOR 占用的仲裁。
+- [升级回归](../firmware/CH32L103K8U6/tests/run_upgrade_tests.sh)：Boot、App 厂商接口、USB 主机脚本、复位命令和 JTAG 协议测试。另有 SPI 诊断模型和 Python 工具测试。运行方法见[构建与回归](build.md)。
 
 ## 尚未实板验收
 
-大文件连续流式投递、真实 NOR 故障重试、破坏性全盘擦写、PA1 实际按住与松开、PA0 精确波形、完整 JTAG 目标会话、Arch Linux 经 USB 扩展器的耐久性与 `picocom` 首开行为，以及 C8T6 LQFP-48 实板均不在本次结论内。不要在没有可恢复备份的设备上做覆盖性验证。
+大文件连续流式投递、真实 NOR 故障重试、破坏性全盘擦写、PA1 实际按住与松开、PA0 精确波形、完整 JTAG 目标会话、Arch Linux 经 USB 扩展器的耐久性与 `picocom` 首开行为均不在本次结论内。不要在没有可恢复备份的设备上做覆盖性验证。

@@ -4,6 +4,8 @@ HFPLink 是基于 **CH32L103K8U6** 的 USB 烧录器。把目标镜像复制到 
 
 实测硬件：K8U6（QFN-32）+ W25Q128（16 MiB）。本仓库发布版为 **App CRC32 `61727635`**，包含 EP5 NOR 诊断、差分写入、扇区即时回读与连续投递的缓存回收改进。
 
+当前源码仅支持 CH32L103K8U6。诊断版 App 和 UPD 与发布版一致；精简后的 Boot 尚未实板验证，首装或恢复请使用下表的发布版整片 HEX。
+
 ## 先选对烧录对象
 
 | 想做什么 | 使用什么 | 实际写入位置 |
@@ -26,9 +28,9 @@ HFPLink 是基于 **CH32L103K8U6** 的 USB 烧录器。把目标镜像复制到 
 
 - [发布目录](release/)：可直接分发的固件、Python 工具、三份说明和 [SHA-256 清单](release/SHA256SUMS.txt)。
 - [首次安装、USB 升级与 Recovery](release/USB升级说明.md) · [维护与故障排查](release/SKILL.md)
-- [MounRiver Studio Ⅲ 工程](firmware/CH32L103C8T/) · [构建与回归](docs/build.md) · [验证记录与限制](docs/validation.md)
+- [MounRiver Studio Ⅲ 工程](firmware/CH32L103K8U6/) · [构建与回归](docs/build.md) · [验证记录与限制](docs/validation.md)
 - [第三方许可与来源](docs/third-party.md)
 
 实测版本在 Windows 原生 USB 和 WSL2 Ubuntu 24.04 独占 USB/IP 下分别完成 **50/50** 次 336 字节镜像投递。该结果不代表任意大小镜像都能免重挂载。
 
-工程名 `CH32L103C8T` 和宏 `MCU_L103C8T6` 沿用官方模板，不代表实测板为 C8T6。请按 K8U6 的封装和实际连线核对硬件。
+本工程仅支持 **CH32L103K8U6（QFN-32）**，引脚定义见 [pinmap.h](firmware/CH32L103K8U6/User/pinmap.h)。
